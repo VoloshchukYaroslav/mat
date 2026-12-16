@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Матан III: теорія і тести</title>
+<meta name="claude:search" content="Сайт для підготовки до скушки з Matematika III. Сторінки теорії по рядах, диференціальних рівняннях, Лапласу та комплексному аналізу, плюс тести з поясненнями й збереженим прогресом. Схожий на зошит у клітинку.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f7fc;--fg:#1b2238;--card:#fff;--mute:#5b6580;--acc:#1d3fbb;--ok:#14803c;--bad:#c8321e;--line:#d5deef;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12172a;--fg:#e6eafa;--card:#1b2240;--mute:#9aa5c8;--acc:#8fa8ff;--ok:#5fd68a;--bad:#ff8a72;--line:#2a3560;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12172a;--fg:#e6eafa;--card:#1b2240;--mute:#9aa5c8;--acc:#8fa8ff;--ok:#5fd68a;--bad:#ff8a72;--line:#2a3560;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;background:var(--bg);border-bottom:2px solid var(--acc)}
+nav a{white-space:nowrap;padding:6px 12px;border-radius:4px;color:var(--fg);text-decoration:none;font-weight:600}
+nav a.on{background:var(--acc);color:var(--bg)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 2rem/1.15 Georgia,"Times New Roman",serif;margin:.2em 0 .4em;color:var(--acc)}
+h2{font:700 1.3rem/1.3 Georgia,serif;margin:1.4em 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:4px;padding:12px 16px;margin:10px 0}
+.f{font:1.05rem/1.7 "Cambria Math",Georgia,serif;background:var(--card);border:1px dashed var(--acc);border-radius:4px;padding:8px 14px;margin:8px 0;overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.grid a{display:block;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;font-weight:600}
+.grid a small{display:block;color:var(--mute);font-weight:400}
+.grid a:hover,.grid a:focus-visible{border-color:var(--acc)}
+button{font:inherit;cursor:pointer;border:2px solid var(--acc);background:var(--card);color:var(--fg);border-radius:4px;padding:8px 14px;margin:4px 4px 4px 0;text-align:left}
+button.p{background:var(--acc);color:var(--bg);font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+.o{display:block;width:100%}
+.o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.o.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.m{color:var(--mute)}
+.chip.on{background:var(--acc);color:var(--bg)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+const T=[
+{id:"rady",t:"Числові ряди",s:"означення, умова, ряди, Лейбніц",h:`
+<h2>Означення</h2>
+<p>NČR це Σaₙ = a₁ + a₂ + … ; sₙ = a₁ + … + aₙ частковий сума. Якщо s = lim sₙ скінченна, ряд збігається, s це сума. Інакше ряд розбігається.</p>
+<h2>Необхідна умова</h2>
+<div class="f">Σaₙ збіжний ⇒ lim aₙ = 0<br>lim aₙ ≠ 0 або не існує ⇒ ряд розбіжний</div>
+<h2>Гармонічний і геометричний ряд</h2>
+<div class="f">Σ 1/nᵃ : a &gt; 1 збігається, a ≤ 1 розбігається (a = 1 гармонічний ряд)<br>Σ a₁qⁿ⁻¹ : |q| &lt; 1 збігається, s = a₁/(1−q); |q| ≥ 1 розбігається</div>
+<p class="m">Приклад: Σ 10/4ⁿ⁺² (n від 0) має a₁ = 10/16, q = 1/4, s = 5/6.</p>
+<h2>Інтегральний критерій Коші</h2>
+<p>f неперервна, незростаюча на ⟨k,∞), f(n) = aₙ. Якщо ∫ₖ^∞ f dx &lt; ∞, ряд збігається, якщо = ∞, розбігається.</p>
+<h2>Лейбніц</h2>
+<div class="f">Σ(−1)ⁿ⁺¹aₙ, {aₙ} незростаюча: збіжний ⇔ lim aₙ = 0<br>Похибка: |sₙ − s| ≤ aₙ₊₁</div>`},
+{id:"krit",t:"Критерії збіжності",s:"Д’Аламбер, Коші, абсолютна збіжність",h:`
+<h2>Д’Аламбер</h2>
+<div class="f">λ = lim |aₙ₊₁/aₙ|<br>λ &lt; 1 абсолютно збіжний, λ &gt; 1 розбіжний, λ = 1 не вирішує</div>
+<p>Коли є факторіал або вираз у n-му степені.</p>
+<h2>Коші (кореневий)</h2>
+<div class="f">λ = lim ⁿ√|aₙ|<br>λ &lt; 1 абсолютно збіжний, λ &gt; 1 розбіжний</div>
+<p>Коли весь вираз у n-му степені. Корисно: lim(1 ± 1/n)ⁿ = e^{±1}, lim(1 + k/n)ⁿ = eᵏ.</p>
+<h2>Абсолютна і відносна збіжність</h2>
+<div class="f">Σ|aₙ| збіжний ⇒ Σaₙ збіжний (AK)<br>Σaₙ збіжний, Σ|aₙ| розбіжний ⇒ відносна (RK)</div>
+<h2>Мажорантний критерій</h2>
+<p>0 &lt; aₙ ≤ bₙ. Σbₙ збіжний ⇒ Σaₙ збіжний. Σaₙ розбіжний ⇒ Σbₙ розбіжний.</p>`},
+{id:"mocn",t:"Степеневі ряди",s:"радіус, область збіжності, Тейлор",h:`
+<h2>Означення</h2>
+<p>Σ aₙ(x−a)ⁿ це степеневий ряд із центром у точці a. Для кожного такого ряду є рівно один випадок:</p>
+<table><tr><td>ρ = 0</td><td>збігається лише в x = a</td></tr><tr><td>ρ = ∞</td><td>збігається для всіх x ∈ ℝ</td></tr><tr><td>ρ &gt; 0</td><td>збігається на (a−ρ, a+ρ), розбігається поза ⟨a−ρ, a+ρ⟩</td></tr></table>
+<h2>Радіус збіжності</h2>
+<div class="f">ρ = 1/λ, де λ = lim |aₙ₊₁/aₙ| або λ = lim ⁿ√|aₙ|<br>1/0 = ∞, 1/∞ = 0</div>
+<p>(a−ρ, a+ρ) це інтервал збіжності IK. Область збіжності OK виходить з IK після перевірки кінців.</p>
+<h2>Тейлор і Маклорен</h2>
+<div class="f">aₙ = f⁽ⁿ⁾(a)/n!<br>eˣ = Σ xⁿ/n!<br>sin x = Σ (−1)ⁿ x²ⁿ⁺¹/(2n+1)!<br>cos x = Σ (−1)ⁿ x²ⁿ/(2n)!</div>
+<p>Усі три на (−∞, ∞). Ряд можна диференціювати й інтегрувати почленно на (a−ρ, a+ρ).</p>`},
+{id:"dr1",t:"ДР 1 порядку",s:"відокремлення змінних, ЛДР",h:`
+<h2>Відокремлення змінних</h2>
+<div class="f">f(y)·y′ = g(x) ⇒ ∫f(y)dy = ∫g(x)dx ⇒ F(y) = G(x) + C</div>
+<p>Це неявний вигляд, y = F⁻¹(G(x)+C) явний. Окремо перевір корені f(y) = 0.</p>
+<h2>Лінійне ДР: y′ + p(x)y = q(x)</h2>
+<ol><li>Привести до цього вигляду.</li><li>IF = e^{∫p dx}.</li><li>Помножити рівняння на IF.</li><li>Ліва частина стає (y·IF)′.</li><li>Проінтегрувати обидві частини.</li></ol>
+<div class="f">y = [∫ q·e^{∫p dx} dx + C]·e^{−∫p dx}</div>
+<h2>Фізика</h2>
+<div class="f">Охолодження: y′ = −k(y−T), y = T + c·e^{−kt}<br>Розпад: y′ = −ky, y = y₀e^{−kt}, k = ln2/T</div>`},
+{id:"dr2",t:"ДР 2 порядку",s:"характеристичне рівняння, y*",h:`
+<h2>Однорідне: y″ + ay′ + by = 0</h2>
+<p>Характеристичне рівняння λ² + aλ + b = 0.</p>
+<table><tr><td>D &gt; 0</td><td>y = C₁e^{λ₁x} + C₂e^{λ₂x}</td></tr><tr><td>D = 0</td><td>y = C₁e^{λx} + C₂x·e^{λx}</td></tr><tr><td>D &lt; 0, λ = α ± βi</td><td>y = C₁e^{αx}cos βx + C₂e^{αx}sin βx</td></tr></table>
+<h2>Неоднорідне: y″ + ay′ + by = f(x)</h2>
+<div class="f">y = (розв’язок однорідного) + y*</div>
+<p>Для f = [Pₙ₁(x)cos βx + Pₙ₂(x)sin βx]·e^{αx}:</p>
+<div class="f">y* = [Qₘ(x)cos βx + Q̃ₘ(x)sin βx]·e^{αx}·xᵏ, m = max{n₁, n₂}</div>
+<p>k = 0, якщо α+βi не корінь характеристичного рівняння, інакше k = його кратність. Приклад: f = 3cos 5x ⇒ y* = a·cos 5x + b·sin 5x.</p>`},
+{id:"lap",t:"Лаплас",s:"таблиця, теореми, зворотне перетворення",h:`
+<h2>Таблиця</h2>
+<table><tr><td>1</td><td>1/p</td></tr><tr><td>e^{at}</td><td>1/(p−a)</td></tr><tr><td>tⁿ</td><td>n!/pⁿ⁺¹</td></tr><tr><td>sin ωt</td><td>ω/(p²+ω²)</td></tr><tr><td>cos ωt</td><td>p/(p²+ω²)</td></tr></table>
+<h2>Теореми (ťahák)</h2>
+<div class="f">Затухання: e^{at}f(t) ↔ F(p−a)<br>f′ ↔ pF − f(0)<br>f″ ↔ p²F − pf(0) − f′(0)<br>−t·f(t) ↔ F′(p)<br>f(t)/t ↔ ∫ₚ^∞ F(z)dz</div>
+<h2>Зворотне перетворення</h2>
+<div class="f">f(t) = Σ res[F(p)e^{pt}] у полюсах, t &gt; 0</div>
+<p>Або розклад на прості дроби й таблиця. Добутки sin/cos спочатку розкладай за формулами добутку.</p>
+<p class="m">Приклад: F = 2/(p(p−2)(p−3)) ⇒ f(t) = 1/3 − e^{2t} + (2/3)e^{3t}.</p>`},
+{id:"kom",t:"Комплексний аналіз",s:"Коші-Рімана, лишки",h:`
+<h2>Функція комплексної змінної</h2>
+<div class="f">f(z) = u(x,y) + i·v(x,y), z = x + iy</div>
+<h2>Коші-Рімана</h2>
+<div class="f">f аналітична ⇔ ∂u/∂x = ∂v/∂y і ∂u/∂y = −∂v/∂x</div>
+<h2>Лишок</h2>
+<div class="f">Простий полюс: res f(a) = lim (z−a)f(z)<br>Полюс k-го порядку: res f(z₀) = 1/(k−1)! · lim d^{k−1}/dz^{k−1}[(z−z₀)ᵏ f(z)]<br>f = f₁/f₂, f₂(a) = 0, f₂′(a) ≠ 0: res = f₁(a)/f₂′(a)</div>
+<h2>Теорема про лишки</h2>
+<div class="f">∮_C f dz = 2πi · Σ res f(zₖ)</div>
+<p>Сума лише по полюсах усередині C. Якщо жодного немає, інтеграл 0. Алгоритм: знайти полюси й порядок, перевірити центр і радіус C, порахувати лишки.</p>`}
+];
+const Q=[
+["rady","Якщо lim aₙ ≠ 0, ряд Σaₙ",["розбіжний","збіжний","абсолютно збіжний","може бути будь-яким"],"Необхідна умова: збіжний ⇒ lim aₙ = 0."],
+["rady","Σ 1/nᵃ збігається, коли",["a > 1","a < 1","a = 1","a ≥ 1"],"a = 1 це гармонічний ряд, він розбігається."],
+["rady","Сума геометричного ряду a₁ + a₁q + … при |q| < 1",["a₁/(1−q)","a₁/(1+q)","a₁q/(1−q)","a₁/q"],"s = a₁/(1−q)."],
+["rady","Лейбніц: Σ(−1)ⁿ⁺¹aₙ з незростаючою {aₙ} збігається ⇔",["lim aₙ = 0","aₙ > 0","lim aₙ₊₁/aₙ < 1","Σaₙ збіжний"],"Для незростаючої послідовності умова збіжності: lim aₙ = 0."],
+["krit","Д’Аламбер: lim|aₙ₊₁/aₙ| > 1 означає",["ряд розбігається","ряд збігається","критерій не вирішує","ряд збігається умовно"],"λ > 1 ⇒ розбіжний, λ < 1 ⇒ абсолютно збіжний."],
+["krit","Кореневий критерій Коші зручний, коли",["весь вираз у n-му степені","є факторіал","aₙ раціональний дріб","ряд знакозмінний"],"Факторіал це Д’Аламбер, n-ий степінь це Коші."],
+["krit","Абсолютно збіжний ряд є",["збіжним","розбіжним","знакозмінним","геометричним"],"Σ|aₙ| збіжний ⇒ Σaₙ збіжний."],
+["mocn","Радіус збіжності при λ = lim|aₙ₊₁/aₙ|",["ρ = 1/λ","ρ = λ","ρ = 1−λ","ρ = λ²"],"ρ = 1/λ, де 1/0 = ∞."],
+["mocn","ρ = ∞ означає",["збігається для всіх x ∈ ℝ","збігається лише в x = a","розбігається всюди","збігається лише на (−1,1)"],"Область збіжності це ℝ."],
+["mocn","Ряд Маклорена для eˣ",["Σ xⁿ/n!","Σ xⁿ","Σ (−1)ⁿxⁿ/n","Σ xⁿ/n"],"aₙ = f⁽ⁿ⁾(0)/n! = 1/n!."],
+["dr1","Інтегрувальний множник для y′ + p(x)y = q(x)",["e^{∫p dx}","e^{−∫p dx}","∫p dx","e^{∫q dx}"],"IF = e^{∫p dx}."],
+["dr1","Після множення на IF ліва частина ЛДР 1 порядку це",["(y·IF)′","y′·IF′","(y+IF)′","y·IF′"],"Це «трюк»: (y·IF)′ = IF·(y′ + p·y)."],
+["dr2","D < 0, λ = α ± βi. Загальний розв’язок однорідного",["C₁e^{αx}cos βx + C₂e^{αx}sin βx","C₁e^{λ₁x} + C₂e^{λ₂x}","C₁e^{λx} + C₂x·e^{λx}","C₁cos x + C₂sin x"],"Комплексні корені дають косинус і синус з множником e^{αx}."],
+["dr2","D = 0, подвійний корінь λ. Розв’язок",["C₁e^{λx} + C₂x·e^{λx}","C₁e^{λx} + C₂e^{λx}","C₁e^{λx} + C₂x²e^{λx}","C₁cos λx + C₂sin λx"],"Другий розв’язок множиться на x."],
+["dr2","f = 3cos 5x, 5i не корінь. y* =",["a·cos 5x + b·sin 5x","a·cos 5x","(a·cos 5x + b·sin 5x)·x","a·e^{5x}"],"k = 0, обидва коефіцієнти a, b."],
+["lap","e^{at}f(t) ↔",["F(p−a)","F(p+a)","e^{a}F(p)","F(p)/a"],"Теорема про затухання."],
+["lap","−t·f(t) ↔",["F′(p)","F(p)/p","p·F(p)","F(−p)"],"Теорема про похідну образу."],
+["lap","f″(t) ↔",["p²F − pf(0) − f′(0)","p²F − f(0)","pF − f′(0)","p²F + pf(0) + f′(0)"],"Дві початкові умови зі знаком мінус."],
+["kom","Умови Коші-Рімана для f = u + iv",["∂u/∂x = ∂v/∂y, ∂u/∂y = −∂v/∂x","∂u/∂x = −∂v/∂y, ∂u/∂y = ∂v/∂x","∂u/∂x = ∂u/∂y, ∂v/∂x = ∂v/∂y","∂u/∂x = ∂v/∂x, ∂u/∂y = ∂v/∂y"],"Мінус стоїть у другій рівності."],
+["kom","Лишок у простому полюсі a",["lim (z−a)f(z)","lim f(z)/(z−a)","f(a)","lim f′(z)"],"res f(a) = lim (z−a)f(z)."],
+["kom","∮_C f dz, коли всі полюси всередині C",["2πi·Σ res","Σ res","0","πi·Σ res"],"Теорема про лишки."]
+];
+const nav=document.getElementById("nav"),app=document.getElementById("app");
+const NAV=[["home","Головна"],["theory","Теорія"],["test","Тест"],["stats","Прогрес"]];
+let S=null,pick="all";
+function load(){try{return JSON.parse(localStorage.getItem("mat3")||"{}")}catch(e){return{}}}
+function save(o){try{localStorage.setItem("mat3",JSON.stringify(o))}catch(e){}}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function tname(id){return id==="all"?"Усі теми":T.find(x=>x.id===id).t}
+function route(){
+const h=location.hash.slice(1)||"home";
+const sec=h.startsWith("t-")?"theory":h;
+nav.innerHTML=NAV.map(n=>`<a href="#${n[0]}" class="${n[0]===sec?"on":""}">${n[1]}</a>`).join("");
+if(h==="home"){const p=load();const done=T.filter(t=>p[t.id]).length;
+app.innerHTML=`<h1>Скушка з Matematika III</h1><p>Теорія з твоїх лекцій і тести по кожній темі. Мінімум 5 балів з 25 за теорію: почни з лишків, Коші-Рімана, радіуса збіжності та характеристичного рівняння.</p><div class="card">Пройдено тем у тестах: <b>${done} з ${T.length}</b><div class="bar"><i style="width:${done/T.length*100}%"></i></div></div><button class="p" onclick="location.hash='test'">Почати тест</button><button onclick="location.hash='theory'">Читати теорію</button>`}
+else if(h==="theory"){app.innerHTML=`<h1>Теорія</h1><div class="grid">${T.map(t=>`<a href="#t-${t.id}">${t.t}<small>${t.s}</small></a>`).join("")}</div>`}
+else if(h.startsWith("t-")){const i=T.findIndex(t=>"t-"+t.id===h);if(i<0){location.hash="theory";return}const t=T[i];
+app.innerHTML=`<h1>${t.t}</h1>${t.h}<p>${i>0?`<button onclick="location.hash='t-${T[i-1].id}'">Назад: ${T[i-1].t}</button>`:""}${i<T.length-1?`<button onclick="location.hash='t-${T[i+1].id}'">Далі: ${T[i+1].t}</button>`:""}</p><button class="p" onclick="pick='${t.id}';location.hash='test'">Тест по цій темі</button>`;scrollTo(0,0)}
+else if(h==="test"){S=null;
+app.innerHTML=`<h1>Тест</h1><p>Обери тему.</p><div>${["all"].concat(T.map(t=>t.id)).map(id=>`<button class="chip ${id===pick?"on":""}" onclick="pick='${id}';route()">${tname(id)}</button>`).join("")}</div><p><button class="p" onclick="start()">Почати: ${tname(pick)}</button></p>`}
+else if(h==="stats"){const p=load();
+app.innerHTML=`<h1>Прогрес</h1><table><tr><th>Тема</th><th>Найкращий результат</th></tr>${T.map(t=>`<tr><td>${t.t}</td><td>${p[t.id]?p[t.id].best+" з "+p[t.id].n:"ще не проходив"}</td></tr>`).join("")}</table><p><button onclick="save({});route()">Скинути прогрес</button></p>`}
+else{location.hash="home"}}
+function start(){const l=shuf(Q.filter(q=>pick==="all"||q[0]===pick)).map(q=>({t:q[0],q:q[1],o:shuf(q[2].map((x,i)=>[x,i===0])),e:q[3]}));S={l,i:0,s:0,a:null,by:{}};quiz()}
+function quiz(){const q=S.l[S.i];
+app.innerHTML=`<h1>${tname(pick)}</h1><div class="m">Питання ${S.i+1} з ${S.l.length}</div><div class="bar"><i style="width:${S.i/S.l.length*100}%"></i></div><div class="card"><b>${q.q}</b></div>${q.o.map((o,i)=>`<button class="o" onclick="ans(${i})">${o[0]}</button>`).join("")}<div id="fb"></div>`}
+function ans(i){if(S.a!==null)return;const q=S.l[S.i];S.a=i;const ok=q.o[i][1];
+if(ok)S.s++;const b=S.by[q.t]||(S.by[q.t]={n:0,s:0});b.n++;if(ok)b.s++;
+document.querySelectorAll(".o").forEach((b,j)=>{b.classList.add(q.o[j][1]?"ok":j===i?"bad":"")});
+document.getElementById("fb").innerHTML=`<div class="card"><b>${ok?"Вірно.":"Невірно."}</b> ${q.e}</div><button class="p" onclick="next()">${S.i<S.l.length-1?"Далі":"Результат"}</button>`}
+function next(){S.a=null;S.i++;if(S.i<S.l.length)quiz();else done()}
+function done(){const p=load();Object.keys(S.by).forEach(k=>{const b=S.by[k];if(!p[k]||b.s>=p[k].best)p[k]={best:b.s,n:b.n}});save(p);
+const pc=Math.round(S.s/S.l.length*100);
+app.innerHTML=`<h1>Результат: ${S.s} з ${S.l.length}</h1><div class="bar"><i style="width:${pc}%"></i></div><p>${pc>=80?"Добре, тема тримається.":pc>=50?"Непогано, перечитай теорію по помилках.":"Повернись до теорії й спробуй ще раз."}</p><button class="p" onclick="start()">Ще раз</button><button onclick="location.hash='theory'">До теорії</button><button onclick="location.hash='stats'">Прогрес</button>`}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
