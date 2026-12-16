@@ -112,7 +112,18 @@ const T=[
 <div class="f">Простий полюс: res f(a) = lim (z−a)f(z)<br>Полюс k-го порядку: res f(z₀) = 1/(k−1)! · lim d^{k−1}/dz^{k−1}[(z−z₀)ᵏ f(z)]<br>f = f₁/f₂, f₂(a) = 0, f₂′(a) ≠ 0: res = f₁(a)/f₂′(a)</div>
 <h2>Теорема про лишки</h2>
 <div class="f">∮_C f dz = 2πi · Σ res f(zₖ)</div>
-<p>Сума лише по полюсах усередині C. Якщо жодного немає, інтеграл 0. Алгоритм: знайти полюси й порядок, перевірити центр і радіус C, порахувати лишки.</p>`}
+<p>Сума лише по полюсах усередині C. Якщо жодного немає, інтеграл 0. Алгоритм: знайти полюси й порядок, перевірити центр і радіус C, порахувати лишки.</p>`},
+{id:"skuska",t:"Питання зі скушки",s:"типові відповіді з минулих років",h:`
+<h2>Ряди</h2>
+<table><tr><td>Σaₙ збіжний ⇒ lim aₙ</td><td>0</td></tr><tr><td>lim ⁿ√aₙ = 1.1 (&gt;1)</td><td>divergentný</td></tr><tr><td>lim ⁿ√aₙ = 0.9 (&lt;1)</td><td>konvergentný</td></tr><tr><td>lim|aₙ₊₁/aₙ| = 1/3, (x−3)ⁿ</td><td>konverguje (0, 6), diverguje (−∞,0) ∪ (6,∞)</td></tr><tr><td>lim|aₙ₊₁/aₙ| = 1/2, (x−1)ⁿ</td><td>konverguje (−1, 3), diverguje (−∞,−1) ∪ (3,∞)</td></tr><tr><td>lim ⁿ√aₙ = 0</td><td>ρ = ∞, konverguje na (−∞, ∞)</td></tr><tr><td>lim|aₙ₊₁/aₙ| = ∞</td><td>ρ = 0, konverguje len v bode x₀</td></tr><tr><td>f klesajúca, f(n) = aₙ, ∫₁^∞ f dx &lt; ∞</td><td>rad konverguje</td></tr><tr><td>sin x</td><td>Σ (−1)ⁿ x²ⁿ⁺¹/(2n+1)!</td></tr></table>
+<h2>Фур’є (період 2l)</h2>
+<div class="f">aₙ = (1/l)∫₋ₗˡ f(x)cos(nπx/l)dx, bₙ = (1/l)∫₋ₗˡ f(x)sin(nπx/l)dx<br>Парна: f(x) = a₀/2 + Σ aₙcos(nπx/l)<br>Непарна: f(x) = Σ bₙsin(nπx/l)</div>
+<h2>Диференціальні рівняння</h2>
+<table><tr><td>y′ + 2xy = x</td><td>IF = e^{x²}</td></tr><tr><td>y′ − y = x</td><td>IF = e^{−x}</td></tr><tr><td>y′ − 2y = 3</td><td>IF = e^{−2x}</td></tr><tr><td>y′ − xy = 1</td><td>IF = e^{−x²/2}</td></tr><tr><td>y″ − y = eˣ</td><td>y* = A·x·eˣ</td></tr><tr><td>y″ − y = e^{−x}, 3e^{−x}</td><td>y* = A·x·e^{−x}</td></tr><tr><td>y″ + y = (x²−1)e^{−x}</td><td>y* = (Ax²+Bx+C)e^{−x}</td></tr><tr><td>y′ − y = 1, y(1) = 2</td><td>práve jedno riešenie</td></tr></table>
+<p>Čo treba na y″ + py′ + qy = f(x): nájsť všeobecné riešenie homogénnej rovnice a partikulárne riešenie nehomogénnej, zapísať ich súčet.</p>
+<h2>Комплексний аналіз</h2>
+<table><tr><td>f analytická na K aj vnútri</td><td>∮ f dz = 0</td></tr><tr><td>póly vo vnútri K</td><td>2πi · Σ rezíduí vo vnútri</td></tr><tr><td>∮ z/(z−i), |z| = 0.5</td><td>0</td></tr><tr><td>∮ z/(z−i), |z| = 2</td><td>2πi·i = −2π</td></tr><tr><td>∮ z/(z−3), |z| = 1</td><td>0</td></tr><tr><td>∮ z/(z−1), |z| = 2</td><td>2πi</td></tr><tr><td>cos i</td><td>(e + e⁻¹)/2</td></tr><tr><td>sin i</td><td>i·(e − e⁻¹)/2</td></tr><tr><td>ln i</td><td>iπ/2</td></tr><tr><td>ln 2i</td><td>ln 2 + iπ/2</td></tr><tr><td>ln(1+i)</td><td>½ln 2 + iπ/4</td></tr><tr><td>F(p) má póly a₁…aₖ, f(t) =</td><td>Σ res[F(p)·e^{pt}]</td></tr></table>
+<p class="m">Формули: cos z = (e^{iz}+e^{−iz})/2, sin z = (e^{iz}−e^{−iz})/(2i), ln z = ln|z| + i·arg z.</p>`}
 ];
 const Q=[
 ["rady","Якщо lim aₙ ≠ 0, ряд Σaₙ",["розбіжний","збіжний","абсолютно збіжний","може бути будь-яким"],"Необхідна умова: збіжний ⇒ lim aₙ = 0."],
@@ -135,7 +146,31 @@ const Q=[
 ["lap","f″(t) ↔",["p²F − pf(0) − f′(0)","p²F − f(0)","pF − f′(0)","p²F + pf(0) + f′(0)"],"Дві початкові умови зі знаком мінус."],
 ["kom","Умови Коші-Рімана для f = u + iv",["∂u/∂x = ∂v/∂y, ∂u/∂y = −∂v/∂x","∂u/∂x = −∂v/∂y, ∂u/∂y = ∂v/∂x","∂u/∂x = ∂u/∂y, ∂v/∂x = ∂v/∂y","∂u/∂x = ∂v/∂x, ∂u/∂y = ∂v/∂y"],"Мінус стоїть у другій рівності."],
 ["kom","Лишок у простому полюсі a",["lim (z−a)f(z)","lim f(z)/(z−a)","f(a)","lim f′(z)"],"res f(a) = lim (z−a)f(z)."],
-["kom","∮_C f dz, коли всі полюси всередині C",["2πi·Σ res","Σ res","0","πi·Σ res"],"Теорема про лишки."]
+["kom","∮_C f dz, коли всі полюси всередині C",["2πi·Σ res","Σ res","0","πi·Σ res"],"Теорема про лишки."],
+["skuska","lim ⁿ√aₙ = 1.1. Rad Σaₙ je",["divergentný","konvergentný","nedá sa určiť","podmienene konvergentný"],"λ > 1 ⇒ ряд розбіжний."],
+["skuska","lim ⁿ√aₙ = 0.9. Rad Σaₙ je",["konvergentný","divergentný","nedá sa určiť","oscilujúci"],"λ < 1 ⇒ ряд збіжний."],
+["skuska","lim|aₙ₊₁/aₙ| = 1/3. Σaₙ(x−3)ⁿ konverguje na intervale",["(0, 6)","(2, 4)","(−∞, 0) ∪ (6, ∞)","(3, 6)"],"ρ = 3, інтервал (3−3, 3+3)."],
+["skuska","lim|aₙ₊₁/aₙ| = 1/2. Σaₙ(x−1)ⁿ diverguje na intervale",["(−∞,−1) ∪ (3,∞)","(−1, 3)","(−∞,0) ∪ (2,∞)","(−∞,−3) ∪ (1,∞)"],"ρ = 2, збігається на (−1, 3), розбігається поза ним."],
+["skuska","lim ⁿ√aₙ = 0. Σaₙxⁿ konverguje na",["(−∞, ∞)","{0}","(−1, 1)","(0, ∞)"],"λ = 0 ⇒ ρ = ∞."],
+["skuska","lim|aₙ₊₁/aₙ| = ∞. Σaₙ(x−1)ⁿ konverguje",["len v bode x = 1","na (−∞, ∞)","na (0, 2)","nikde"],"λ = ∞ ⇒ ρ = 0."],
+["skuska","f klesajúca, f(n) = aₙ, ∫₁^∞ f dx = 1. Rad s kladnými členmi",["konverguje","diverguje","osciluje","nedá sa určiť"],"Інтегральний критерій: скінченний інтеграл ⇒ збіжний."],
+["skuska","IF pre y′ + 2xy = x",["e^{x²}","e^{−x²}","e^{2x}","x²"],"∫2x dx = x²."],
+["skuska","IF pre y′ − y = x",["e^{−x}","e^{x}","e^{−x²}","x"],"p = −1, ∫p dx = −x."],
+["skuska","IF pre y′ − 2y = 3",["e^{−2x}","e^{2x}","3x","e^{3x}"],"p = −2."],
+["skuska","y″ − y = eˣ. Tvar y*",["A·x·eˣ","A·eˣ","(Ax+B)eˣ","A·x²·eˣ"],"λ = ±1, α = 1 це простий корінь ⇒ k = 1."],
+["skuska","y″ − y = 3e^{−x}. Tvar y*",["A·x·e^{−x}","A·e^{−x}","(Ax+B)e^{−x}","A·eˣ"],"α = −1 це корінь ⇒ k = 1."],
+["skuska","y″ + y = (x²−1)e^{−x}. Tvar y*",["(Ax²+Bx+C)e^{−x}","(Ax²+Bx+C)·x·e^{−x}","A·e^{−x}","(Ax²+C)e^{−x}"],"λ² + 1 = 0, −1 не корінь ⇒ k = 0, многочлен 2 степеня."],
+["skuska","Čo treba na vyriešenie y″ + py′ + qy = f(x)?",["všeobecné riešenie homogénnej rovnice + partikulárne riešenie","len partikulárne riešenie","vynásobiť rovnicu IF","separácia premenných"],"y = y_h + y*."],
+["skuska","y′ − y = 1, y(1) = 2. Koľko riešení?",["práve jedno","žiadne","nekonečne veľa","dve"],"Одна константа C визначається умовою."],
+["skuska","f analytická na K aj vnútri. ∮ f dz =",["0","2πi","πi","1"],"Теорема Коші."],
+["skuska","∮ z/(z−i) dz, |z| = 0.5",["0","2πi","−2π","πi"],"i лежить поза колом, бо |i| = 1 > 0.5."],
+["skuska","∮ z/(z−i) dz, |z| = 2",["−2π","0","2πi","2π"],"2πi·res = 2πi·i = −2π."],
+["skuska","∮ z/(z−1) dz, |z| = 2",["2πi","0","−2π","πi"],"res = 1, 2πi·1."],
+["skuska","cos i =",["(e + e⁻¹)/2","(e − e⁻¹)/2","i(e − e⁻¹)/2","1"],"cos z = (e^{iz}+e^{−iz})/2, iz = −1."],
+["skuska","ln i =",["iπ/2","iπ","0","π/2"],"ln|i| + i·arg i = 0 + iπ/2."],
+["skuska","ln 2i =",["ln 2 + iπ/2","2·ln i","ln 2 + iπ","iπ/2"],"ln 2 + i·π/2."],
+["skuska","Fourierov rad párnej funkcie",["a₀/2 + Σ aₙcos(nπx/l)","Σ bₙsin(nπx/l)","a₀/2 + Σ bₙsin(nπx/l)","Σ aₙ"],"Для парної bₙ = 0."],
+["skuska","F(p) má póly a₁…aₖ. Predmet f(t) =",["Σ res[F(p)·e^{pt}]","Σ res F(p)","2πi·Σ res F(p)","F(p)·e^{pt}"],"Зворотне перетворення Лапласа через лишки."]
 ];
 const nav=document.getElementById("nav"),app=document.getElementById("app");
 const NAV=[["home","Головна"],["theory","Теорія"],["test","Тест"],["stats","Прогрес"]];
