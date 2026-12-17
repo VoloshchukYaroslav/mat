@@ -174,7 +174,7 @@ const Q=[
 ];
 const nav=document.getElementById("nav"),app=document.getElementById("app");
 const NAV=[["home","Головна"],["theory","Теорія"],["test","Тест"],["stats","Прогрес"]];
-let S=null,pick="all";
+let S=null,pick="all",mode="mc";
 function load(){try{return JSON.parse(localStorage.getItem("mat3")||"{}")}catch(e){return{}}}
 function save(o){try{localStorage.setItem("mat3",JSON.stringify(o))}catch(e){}}
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -188,23 +188,27 @@ app.innerHTML=`<h1>Скушка з Matematika III</h1><p>Теорія з тво�
 else if(h==="theory"){app.innerHTML=`<h1>Теорія</h1><div class="grid">${T.map(t=>`<a href="#t-${t.id}">${t.t}<small>${t.s}</small></a>`).join("")}</div>`}
 else if(h.startsWith("t-")){const i=T.findIndex(t=>"t-"+t.id===h);if(i<0){location.hash="theory";return}const t=T[i];
 app.innerHTML=`<h1>${t.t}</h1>${t.h}<p>${i>0?`<button onclick="location.hash='t-${T[i-1].id}'">Назад: ${T[i-1].t}</button>`:""}${i<T.length-1?`<button onclick="location.hash='t-${T[i+1].id}'">Далі: ${T[i+1].t}</button>`:""}</p><button class="p" onclick="pick='${t.id}';location.hash='test'">Тест по цій темі</button>`;scrollTo(0,0)}
-else if(h==="test"){S=null;
-app.innerHTML=`<h1>Тест</h1><p>Обери тему.</p><div>${["all"].concat(T.map(t=>t.id)).map(id=>`<button class="chip ${id===pick?"on":""}" onclick="pick='${id}';route()">${tname(id)}</button>`).join("")}</div><p><button class="p" onclick="start()">Почати: ${tname(pick)}</button></p>`}
+else if(h==="test"){S=null;if(mode==="ex")mode="mc";
+app.innerHTML=`<h1>Тест</h1><p>Режим:</p><div>${[["mc","Вибір відповіді"],["wr","Пишу сам"]].map(m=>`<button class="chip ${m[0]===mode?"on":""}" onclick="mode='${m[0]}';route()">${m[1]}</button>`).join("")}</div><p>Тема:</p><div>${["all"].concat(T.map(t=>t.id)).map(id=>`<button class="chip ${id===pick?"on":""}" onclick="pick='${id}';route()">${tname(id)}</button>`).join("")}</div><p><button class="p" onclick="start()">Почати: ${tname(pick)}</button></p><div class="card"><b>Міні-скушка</b><br>12 питань зі скушки. Відповіді пишеш на листі, потім звіряєш. Прохідний бал: 5 з 24.<br><button class="p" onclick="mode='ex';pick='skuska';start()">Почати міні-скушку</button></div>`}
 else if(h==="stats"){const p=load();
 app.innerHTML=`<h1>Прогрес</h1><table><tr><th>Тема</th><th>Найкращий результат</th></tr>${T.map(t=>`<tr><td>${t.t}</td><td>${p[t.id]?p[t.id].best+" з "+p[t.id].n:"ще не проходив"}</td></tr>`).join("")}</table><p><button onclick="save({});route()">Скинути прогрес</button></p>`}
 else{location.hash="home"}}
-function start(){const l=shuf(Q.filter(q=>pick==="all"||q[0]===pick)).map(q=>({t:q[0],q:q[1],o:shuf(q[2].map((x,i)=>[x,i===0])),e:q[3]}));S={l,i:0,s:0,a:null,by:{}};quiz()}
-function quiz(){const q=S.l[S.i];
+function start(){const w=mode!=="mc";let src=mode==="ex"?Q.filter(q=>q[0]==="skuska"):Q.filter(q=>pick==="all"||q[0]===pick);let l=shuf(src);if(mode==="ex")l=l.slice(0,12);l=l.map(q=>({t:q[0],q:q[1],o:shuf(q[2].map((x,i)=>[x,i===0])),e:q[3],c:q[2][0]}));S={l,i:0,s:0,a:null,by:{},w};quiz()}
+function reveal(){const q=S.l[S.i];document.getElementById("rv").style.display="none";document.getElementById("fb").innerHTML=`<div class="card"><b>${q.c}</b><br>${q.e}</div><p class="m">Звір зі своєю відповіддю:</p><button class="p" onclick="grade(true)">Знав: +2 бали</button><button onclick="grade(false)">Не знав: 0 балів</button>`}
+function grade(ok){const q=S.l[S.i];if(ok)S.s++;const b=S.by[q.t]||(S.by[q.t]={n:0,s:0});b.n++;if(ok)b.s++;next()}
+function quiz(){const q=S.l[S.i];if(S.w){app.innerHTML=`<h1>${mode==="ex"?"Міні-скушка":tname(pick)}</h1><div class="m">Питання ${S.i+1} з ${S.l.length}</div><div class="bar"><i style="width:${S.i/S.l.length*100}%"></i></div><div class="card"><b>${q.q}</b></div><p class="m">Запиши відповідь на листі.</p><button id="rv" class="p" onclick="reveal()">Показати відповідь</button><div id="fb"></div>`;return}
 app.innerHTML=`<h1>${tname(pick)}</h1><div class="m">Питання ${S.i+1} з ${S.l.length}</div><div class="bar"><i style="width:${S.i/S.l.length*100}%"></i></div><div class="card"><b>${q.q}</b></div>${q.o.map((o,i)=>`<button class="o" onclick="ans(${i})">${o[0]}</button>`).join("")}<div id="fb"></div>`}
 function ans(i){if(S.a!==null)return;const q=S.l[S.i];S.a=i;const ok=q.o[i][1];
 if(ok)S.s++;const b=S.by[q.t]||(S.by[q.t]={n:0,s:0});b.n++;if(ok)b.s++;
 document.querySelectorAll(".o").forEach((b,j)=>{const c=q.o[j][1]?"ok":j===i?"bad":"";if(c)b.classList.add(c)});
 document.getElementById("fb").innerHTML=`<div class="card"><b>${ok?"Вірно.":"Невірно."}</b> ${q.e}</div><button class="p" onclick="next()">${S.i<S.l.length-1?"Далі":"Результат"}</button>`}
 function next(){S.a=null;S.i++;if(S.i<S.l.length)quiz();else done()}
-function done(){const p=load();Object.keys(S.by).forEach(k=>{const b=S.by[k];if(!p[k]||b.s>=p[k].best)p[k]={best:b.s,n:b.n}});save(p);
+function done(){const p=load();Object.keys(S.by).forEach(k=>{const b=S.by[k];if(!p[k]||b.s>=p[k].best)p[k]={best:b.s,n:b.n}});save(p);if(S.w){const pts=S.s*2,mx=S.l.length*2;app.innerHTML=`<h1>${pts} з ${mx} балів</h1>${mode==="ex"?`<div class="card"><b>${pts>=5?"Теорія склана: прохідний бал 5 набрано.":"Теорія не склана: потрібно 5 балів, не вистачає "+(5-pts)+"."}</b></div>`:""}<div class="bar"><i style="width:${pts/mx*100}%"></i></div><button class="p" onclick="start()">Ще раз</button><button onclick="location.hash='test'">До вибору тесту</button><button onclick="location.hash='theory'">До теорії</button>`;return}
 const pc=Math.round(S.s/S.l.length*100);const g=pc>=90?"A":pc>=80?"B":pc>=70?"C":pc>=60?"D":pc>=50?"E":"FX";
 app.innerHTML=`<h1>Оцінка: ${g}</h1><p>Результат: ${S.s} з ${S.l.length} (${pc}%)</p><p class="m">A 90–100, B 80–89, C 70–79, D 60–69, E 50–59, FX менше 50</p><div class="bar"><i style="width:${pc}%"></i></div><p>${pc>=80?"Добре, тема тримається.":pc>=50?"Непогано, перечитай теорію по помилках.":"Повернись до теорії й спробуй ще раз."}</p><button class="p" onclick="start()">Ще раз</button><button onclick="location.hash='theory'">До теорії</button><button onclick="location.hash='stats'">Прогрес</button>`}
 addEventListener("hashchange",route);route();
 </script>
+<script src="extra.js"></script>
+<script src="extra2.js"></script>
 </body>
 </html>
